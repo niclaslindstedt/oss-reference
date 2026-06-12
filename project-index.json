@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "spec_version": "2.7.0",
   "source": "https://github.com/niclaslindstedt",
-  "updated_at": "2026-05-16",
+  "updated_at": "2026-06-12",
   "projects": [
     {
       "name": "zag",
@@ -127,6 +127,24 @@
           "path": "examples/blog/11.3",
           "source_path": "website/src/seo/, website/scripts/seo/, website/scripts/generate-seo.ts, website/scripts/check-seo.ts, website/index.html, website/public/robots.txt, .github/workflows/seo.yml, .github/workflows/lighthouse.yml, .github/lighthouse/lighthouserc.json",
           "source_commit": "7c217084958f8d734e271f08b34bf4161dbc6d6d"
+        }
+      ]
+    },
+    {
+      "name": "budget",
+      "description": "Local-first budget app — data lives in the browser's local storage, with no backend or third-party service in the loop.",
+      "github": "https://github.com/niclaslindstedt/budget",
+      "homepage": "https://budget.niclaslindstedt.se",
+      "language": "TypeScript",
+      "status": "active",
+      "showcases": [
+        {
+          "section": "8.4",
+          "title": "Changelog from changeset fragments",
+          "path": "examples/budget/8.4",
+          "source_path": "CHANGELOG.md, .changes/unreleased/, scripts/release/collate-changelog.mjs, scripts/release/check-changeset.mjs, scripts/release/extract-section.mjs, scripts/codegen/changelog.mjs, .github/workflows/ci.yml, .github/workflows/release.yml",
+          "source_commit": "177b1dc551bcb47fd3ce2b93901465ebf5502865",
+          "notes": "Deliberate variant of §8.4: CHANGELOG.md is machine-written at release time (manual edits CI-forbidden), but from curated changeset fragments under .changes/unreleased/ — enforced per PR by a CI gate — rather than from raw conventional-commit history. The changelog doubles as the app's in-app \"What's new\" popup."
         }
       ]
     }
