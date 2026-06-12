@@ -60,7 +60,7 @@ grep -qE "^#{2,4} ${SECTION}\\. |^#{2,4} ${SECTION} " OSS_SPEC.md \
    | §5 CODE_OF_CONDUCT.md                     | `CODE_OF_CONDUCT.md`                                                                                           |
    | §6 SECURITY.md                            | `SECURITY.md`                                                                                                  |
    | §7 AGENTS.md (single source of truth)     | `AGENTS.md` and the symlinks listed in §7.1                                                                    |
-   | §8.4 CHANGELOG.md                         | `CHANGELOG.md`                                                                                                 |
+   | §8.4 CHANGELOG.md                         | `CHANGELOG.md`; projects on the changeset-fragment variant (e.g. `budget`) also ship `.changes/unreleased/`, `scripts/release/{collate-changelog,check-changeset,extract-section}.mjs`, the `changeset` CI job in `.github/workflows/ci.yml`, and the collate/extract steps in `.github/workflows/release.yml` — copy the full set and note the spec deviation in the README |
    | §9 Makefile                               | `Makefile`                                                                                                     |
    | §10.1 CI pipeline                         | `.github/workflows/ci.yml`                                                                                     |
    | §10.3 Release pipeline                    | `.github/workflows/version-bump.yml`, `.github/workflows/release.yml`, `scripts/release.sh`, `scripts/generate-changelog.sh`, `scripts/update-versions.sh` (last two when present — the release workflow calls them) |
