@@ -96,7 +96,7 @@
           "title": "Website deployment",
           "path": "examples/cv/10.4",
           "source_path": ".github/workflows/pages.yml",
-          "source_commit": "846ef7c814bf5b2f8661e151295d0d525e339159"
+          "source_commit": "5684d8a6e48629b8c7d151938a39f295d3a55f3d"
         },
         {
           "section": "14",
@@ -145,6 +145,13 @@
           "source_path": "CHANGELOG.md, .changes/unreleased/, scripts/release/collate-changelog.mjs, scripts/release/check-changeset.mjs, scripts/release/extract-section.mjs, scripts/codegen/changelog.mjs, .github/workflows/ci.yml, .github/workflows/release.yml",
           "source_commit": "7eb3cccf15b38bbc80b48ebaf8d843447b3914d6",
           "notes": "Deliberate variant of §8.4: CHANGELOG.md is machine-written at release time (manual edits CI-forbidden), but from curated changeset fragments under .changes/unreleased/ — enforced per PR by a CI gate — rather than from raw conventional-commit history. The changelog doubles as the app's in-app \"What's new\" popup."
+        },
+        {
+          "section": "11.5",
+          "title": "Deployment slots for web app projects",
+          "path": "examples/budget/11.5",
+          "source_path": ".github/workflows/pages.yml, vite.config.ts",
+          "source_commit": "7eb3cccf15b38bbc80b48ebaf8d843447b3914d6"
         }
       ]
     }

@@ -1,7 +1,7 @@
 # cv §10.4 — Website deployment
 
 Reference implementation of [OSS_SPEC.md §10.4](../../../OSS_SPEC.md) as it
-appears in [cv](https://github.com/niclaslindstedt/cv) at commit `846ef7c`.
+appears in [cv](https://github.com/niclaslindstedt/cv) at commit `5684d8a`.
 
 This is the single workflow that ships the
 [niclaslindstedt.se](https://niclaslindstedt.se) site to GitHub Pages on every
@@ -47,6 +47,17 @@ through `actions/deploy-pages` with a one-shot retry on transient failure.
   (§9). The Makefile target is a one-liner around `npm run build`; the
   workflow therefore stays language-agnostic and the Vite/Rollup details
   live in `vite.config.ts`.
+- **Chrome for the PDF bake.** `make build` runs `generate-pdf.mjs`, which
+  drives puppeteer to bake the CV into a downloadable PDF, so the workflow
+  needs a working Chrome on the runner *before* `make build`. The "Provide
+  Chrome for puppeteer" step prefers the runner image's preinstalled Chrome
+  (`google-chrome` / `chromium-browser`), falls back to a clean
+  `npx puppeteer browsers install chrome` when that binary is missing or
+  broken, and exports the resolved path as `PUPPETEER_EXECUTABLE_PATH`. It
+  exists because the GitHub runner image periodically ships a half-installed
+  `~/.cache/puppeteer` (a version folder with no executable) and puppeteer's
+  own installer exits 0 without fixing it — the final `--version` call fails
+  the job loudly rather than letting `make build` blow up mid-bake.
 - **Secrets.** Exactly one is wired: `VITE_GOATCOUNTER_ENDPOINT` (analytics
   collector URL), exported as an env var on the `make build` step so Vite
   inlines it. Vite's `VITE_*` prefix means the value ends up in the bundle
@@ -71,8 +82,8 @@ through `actions/deploy-pages` with a one-shot retry on transient failure.
 
 Read in this order: the top-level triggers / permissions / concurrency
 block, then the `build` job (checkout → data-cache restore → setup-node →
-`npm ci` → `make build` → upload artifact), then the `deploy` job with its
-retry pair.
+`npm ci` → provide Chrome → `make build` → upload artifact), then the
+`deploy` job with its retry pair.
 
 ## How to adopt this in another project
 
@@ -171,4 +182,4 @@ retry pair.
 ## Provenance
 
 Refreshed by `.agent/skills/copy-example` from `.github/workflows/pages.yml`
-at `niclaslindstedt/cv@846ef7c`.
+at `niclaslindstedt/cv@5684d8a`.
