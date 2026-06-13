@@ -1,7 +1,7 @@
 {
   "$schema": "./project-index.schema.json",
   "version": "1.0.0",
-  "spec_version": "2.7.0",
+  "spec_version": "2.9.0",
   "source": "https://github.com/niclaslindstedt",
   "updated_at": "2026-06-12",
   "projects": [
@@ -18,7 +18,7 @@
           "title": "Release pipeline",
           "path": "examples/zag/10.3",
           "source_path": ".github/workflows/version-bump.yml, .github/workflows/release.yml, scripts/release.sh, scripts/generate-changelog.sh, scripts/update-versions.sh",
-          "source_commit": "4a837b468c708dff517cdfa2a06187ad975d0438"
+          "source_commit": "54c70b93c7942b247acb98f8988e198aa44e2904"
         },
         {
           "section": "3",
@@ -96,21 +96,21 @@
           "title": "Website deployment",
           "path": "examples/cv/10.4",
           "source_path": ".github/workflows/pages.yml",
-          "source_commit": "846ef7c814bf5b2f8661e151295d0d525e339159"
+          "source_commit": "5684d8a6e48629b8c7d151938a39f295d3a55f3d"
         },
         {
           "section": "14",
           "title": "Dependency hygiene",
           "path": "examples/cv/14",
           "source_path": ".github/dependabot.yml, .github/workflows/dependabot.yml, .agent/skills/fix-dependabot-prs/",
-          "source_commit": "6e08b9c415cec43e94372ad39bf1121902507704"
+          "source_commit": "5684d8a6e48629b8c7d151938a39f295d3a55f3d"
         },
         {
           "section": "20",
           "title": "Frontend testing (visual regression + end-to-end)",
           "path": "examples/cv/20",
           "source_path": "playwright.config.ts, playwright.a11y.config.ts, playwright.a11y-manual.config.ts, tests/visual/, tests/a11y/, tests/a11y-manual/, .claude/rules/visual-snapshots.md, .claude/rules/tests.md",
-          "source_commit": "1c98b0c6888502adba65eeb77bc07b8ef2fc5952"
+          "source_commit": "5684d8a6e48629b8c7d151938a39f295d3a55f3d"
         }
       ]
     },
@@ -143,8 +143,15 @@
           "title": "Changelog from changeset fragments",
           "path": "examples/budget/8.4",
           "source_path": "CHANGELOG.md, .changes/unreleased/, scripts/release/collate-changelog.mjs, scripts/release/check-changeset.mjs, scripts/release/extract-section.mjs, scripts/codegen/changelog.mjs, .github/workflows/ci.yml, .github/workflows/release.yml",
-          "source_commit": "177b1dc551bcb47fd3ce2b93901465ebf5502865",
+          "source_commit": "7eb3cccf15b38bbc80b48ebaf8d843447b3914d6",
           "notes": "Deliberate variant of §8.4: CHANGELOG.md is machine-written at release time (manual edits CI-forbidden), but from curated changeset fragments under .changes/unreleased/ — enforced per PR by a CI gate — rather than from raw conventional-commit history. The changelog doubles as the app's in-app \"What's new\" popup."
+        },
+        {
+          "section": "11.5",
+          "title": "Deployment slots for web app projects",
+          "path": "examples/budget/11.5",
+          "source_path": ".github/workflows/pages.yml, vite.config.ts",
+          "source_commit": "7eb3cccf15b38bbc80b48ebaf8d843447b3914d6"
         }
       ]
     }
